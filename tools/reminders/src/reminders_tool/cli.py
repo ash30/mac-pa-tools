@@ -51,7 +51,7 @@ def calendars_list():
     """List all reminder lists."""
     result = [
         {"id": c.id, "title": c.title}
-        for c in _client().calendars.list_all()
+        for c in _client().calendars.list()
     ]
     _out(result)
 
@@ -77,7 +77,7 @@ def reminders_list(
         kwargs["is_completed"] = completed
 
     if calendar:
-        cal = client.calendars.get_by_name(calendar)
+        cal = client.calendars.get(calendar)
         if not cal:
             _out({"error": f"Calendar '{calendar}' not found"})
             raise typer.Exit(1)
@@ -115,7 +115,7 @@ def reminders_create(
             _out({"error": f"Invalid priority '{priority}'. Choose: none, low, medium, high"})
             raise typer.Exit(1)
     if calendar:
-        cal = client.calendars.get_by_name(calendar)
+        cal = client.calendars.get(calendar)
         if not cal:
             _out({"error": f"Calendar '{calendar}' not found"})
             raise typer.Exit(1)
