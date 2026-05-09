@@ -12,6 +12,36 @@
         pkgs = nixpkgs.legacyPackages.${system};
         python = pkgs.python312;
 
+        # pyobjc-framework-EventKit is not in nixpkgs; build it from the same
+        # monorepo source as pyobjc-core, following the nixpkgs pattern.
+        pyobjc-framework-EventKit = python.pkgs.buildPythonPackage {
+          pname = "pyobjc-framework-EventKit";
+          pyproject = true;
+
+          # Share version and source with nixpkgs' pyobjc-core
+          inherit (python.pkgs.pyobjc-core) version src;
+
+          sourceRoot = "source/pyobjc-framework-EventKit";
+
+          build-system = with python.pkgs; [ setuptools ];
+
+          nativeBuildInputs = [ pkgs.darwin.DarwinTools ]; # provides sw_vers
+
+          postPatch = ''
+            substituteInPlace pyobjc_setup.py \
+              --replace-fail "-buildversion" "-buildVersion" \
+              --replace-fail "-productversion" "-productVersion" \
+              --replace-fail "/usr/bin/" ""
+          '';
+
+          dependencies = with python.pkgs; [
+            pyobjc-core
+            pyobjc-framework-Cocoa
+          ];
+
+          meta.platforms = pkgs.lib.platforms.darwin;
+        };
+
         # pyremindkit — Apple Reminders Python wrapper (macOS only)
         pyremindkit = python.pkgs.buildPythonPackage {
           pname = "pyremindkit";
@@ -26,12 +56,10 @@
           build-system = with python.pkgs; [ setuptools wheel ];
           # PyObjC bridges — only meaningful on Darwin
           # Foundation is included transitively via pyobjc-framework-Cocoa
-          dependencies = pkgs.lib.optionals pkgs.stdenv.isDarwin (
-            with python.pkgs; [
-              pyobjc-core
-              pyobjc-framework-EventKit
-            ]
-          );
+          dependencies = pkgs.lib.optionals pkgs.stdenv.isDarwin [
+            python.pkgs.pyobjc-core
+            pyobjc-framework-EventKit
+          ];
         };
 
         reminders-tool = python.pkgs.buildPythonApplication {
@@ -45,8 +73,7 @@
             rich
             pyremindkit
             pyobjc-core
-            pyobjc-framework-EventKit
-          ];
+          ] ++ [ pyobjc-framework-EventKit ];
         };
 
       in
