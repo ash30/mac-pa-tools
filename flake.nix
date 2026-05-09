@@ -86,12 +86,17 @@
           dependencies = with python.pkgs; [ typer rich ];
         };
 
+        all-tools = pkgs.symlinkJoin {
+          name = "ash-pa-tools";
+          paths = [ reminders-tool messages-tool ];
+        };
+
       in
       {
         packages = {
           reminders = reminders-tool;
           messages  = messages-tool;
-          default   = reminders-tool;
+          default   = all-tools;
         };
 
         devShells.default = pkgs.mkShell {
