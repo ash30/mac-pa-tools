@@ -1,4 +1,4 @@
-# ash-pa
+# mac-pa-tools
 
 Monorepo of macOS agent tools. Each tool is a standalone Python CLI under `tools/` that outputs JSON, making every command directly parseable by an agent.
 

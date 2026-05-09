@@ -1,5 +1,5 @@
 {
-  description = "ash-pa — Agent tool monorepo";
+  description = "mac-pa-tools — Agent tool monorepo";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -87,7 +87,7 @@
         };
 
         all-tools = pkgs.symlinkJoin {
-          name = "ash-pa-tools";
+          name = "mac-pa-tools-tools";
           paths = [ reminders-tool messages-tool ];
         };
 
@@ -105,7 +105,7 @@
             python
           ];
           shellHook = ''
-            echo "ash-pa dev shell ready"
+            echo "mac-pa-tools dev shell ready"
             echo "  uv sync               — install all tool deps"
             echo "  uv run reminders      — Apple Reminders CLI"
             echo "  uv run messages       — iMessage CLI"
