@@ -76,11 +76,22 @@
           ] ++ [ pyobjc-framework-EventKit ];
         };
 
+        messages-tool = python.pkgs.buildPythonApplication {
+          pname = "messages-tool";
+          version = "0.1.0";
+          pyproject = true;
+          src = ./tools/messages;
+          build-system = with python.pkgs; [ setuptools ];
+          # send uses osascript (stdlib subprocess) — no macpymessenger needed
+          dependencies = with python.pkgs; [ typer rich ];
+        };
+
       in
       {
         packages = {
           reminders = reminders-tool;
-          default = reminders-tool;
+          messages  = messages-tool;
+          default   = reminders-tool;
         };
 
         devShells.default = pkgs.mkShell {
@@ -90,8 +101,9 @@
           ];
           shellHook = ''
             echo "ash-pa dev shell ready"
-            echo "  uv sync              — install deps"
-            echo "  uv run reminders     — run the CLI"
+            echo "  uv sync               — install all tool deps"
+            echo "  uv run reminders      — Apple Reminders CLI"
+            echo "  uv run messages       — iMessage CLI"
           '';
         };
       });
