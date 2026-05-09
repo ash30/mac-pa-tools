@@ -1,0 +1,2 @@
+[console_scripts]
+reminders = reminders_tool.cli:app

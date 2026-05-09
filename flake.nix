@@ -25,11 +25,11 @@
           };
           build-system = with python.pkgs; [ setuptools wheel ];
           # PyObjC bridges — only meaningful on Darwin
+          # Foundation is included transitively via pyobjc-framework-Cocoa
           dependencies = pkgs.lib.optionals pkgs.stdenv.isDarwin (
             with python.pkgs; [
               pyobjc-core
               pyobjc-framework-EventKit
-              pyobjc-framework-Foundation
             ]
           );
         };
@@ -44,6 +44,8 @@
             typer
             rich
             pyremindkit
+            pyobjc-core
+            pyobjc-framework-EventKit
           ];
         };
 

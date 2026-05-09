@@ -7,6 +7,9 @@ dependencies = [
     "typer>=0.12",
     "rich>=13",
     "pyremindkit",
+    # PyObjC bridges required by pyremindkit (macOS only)
+    "pyobjc-core>=10",
+    "pyobjc-framework-eventkit>=10",
 ]
 
 [project.scripts]
@@ -14,7 +17,7 @@ reminders = "reminders_tool.cli:app"
 
 [build-system]
 requires = ["setuptools>=68"]
-build-backend = "setuptools.backends.legacy:build"
+build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
 where = ["src"]

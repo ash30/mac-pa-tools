@@ -1,0 +1,5 @@
+typer>=0.12
+rich>=13
+pyremindkit
+pyobjc-core>=10
+pyobjc-framework-eventkit>=10
