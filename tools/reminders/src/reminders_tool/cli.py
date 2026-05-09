@@ -50,7 +50,7 @@ def _serialize(r) -> dict:
 def calendars_list():
     """List all reminder lists."""
     result = [
-        {"id": c.id, "title": c.title}
+        {"id": c.id, "name": c.name, "is_default": c.is_default, "color": c.color}
         for c in _client().calendars.list()
     ]
     _out(result)
