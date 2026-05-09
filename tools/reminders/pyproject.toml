@@ -1,0 +1,20 @@
+[project]
+name = "reminders-tool"
+version = "0.1.0"
+description = "Apple Reminders CLI for agent use"
+requires-python = ">=3.12"
+dependencies = [
+    "typer>=0.12",
+    "rich>=13",
+    "pyremindkit",
+]
+
+[project.scripts]
+reminders = "reminders_tool.cli:app"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.backends.legacy:build"
+
+[tool.setuptools.packages.find]
+where = ["src"]

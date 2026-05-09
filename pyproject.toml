@@ -1,0 +1,6 @@
+[tool.uv.workspace]
+members = ["tools/*"]
+
+[tool.uv.sources]
+# Pin pyremindkit to a specific commit for reproducibility
+pyremindkit = { git = "https://github.com/namuan/pyremindkit", rev = "3e092e56c804d11339fcbd918ef647a9ef207f25" }
